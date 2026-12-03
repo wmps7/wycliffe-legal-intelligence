@@ -1,0 +1,15 @@
+{
+  "name": "wycliffe-ai",
+  "main": "wycliffe-ai/worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "assets": {"directory": "./ask", "binding": "ASSETS", "run_worker_first": ["/api/*"]},
+  "ratelimits": [
+    {"name": "RESEARCH_LIMIT", "namespace_id": "1021", "simple": {"limit": 5, "period": 60}}
+  ],
+  "observability": {"enabled": false},
+  "vars": {
+    "WORKSPACE_ORIGIN": "https://wmps7.github.io",
+    "OPENAI_MODEL": "gpt-5-mini",
+    "WHATSAPP_LINK": ""
+  }
+}
