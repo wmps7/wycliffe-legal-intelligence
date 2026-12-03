@@ -5,21 +5,20 @@ const question = get('question');
 const send = get('send');
 const conversation = get('conversation');
 const api = window.WYCLIFFE_AI.apiBase.replace(/\/$/, '');
-const onPages = location.hostname.endsWith('.github.io');
-const configured = Boolean(api) || !onPages;
+const configured = Boolean(api) || location.hostname.endsWith('.workers.dev');
 let pending = false;
 let language = 'en';
-let readiness = 'connecting';
-const messages = [];
+let assisted = false;
 const copy = {
   en: {
     jurisdiction: 'Mainland Tanzania', heading: 'Ask a legal question',
     intro: 'Research cases and legislation. Get a direct answer with links to the authorities.',
     'question-label': 'Your question', 'mode-label': 'Answer style', send: 'Ask Wycliffe AI',
-    'code-label': 'Pilot access code', clear: 'Clear conversation',
-    privacy: 'Use general or anonymised facts. Your question goes to OpenAI to research the answer. Leave out names, contact details and confidential case information.',
+    clear: 'Clear conversation',
+    privacy: 'Use general or anonymised facts. If AI assistance is available, Cloudflare processes your question. Leave out names, contact details and confidential case information.',
     disclaimer: 'For legal research. Check the original authorities before acting or filing.',
     placeholder: 'Describe the legal issue in general terms.', working: 'Searching legal sources…',
+    catalog: 'Free source lookup. Answers cover the checked topics, with links to research other questions.', directory: 'Where to check',
     options: ['Automatic', 'Quick answer', 'Full analysis'], sources: 'Authorities cited',
     examples: ['Filing a defence','Choosing the right court','Notice before suing the Government'],
     prompts: ['What is the deadline to file a written statement of defence in an ordinary civil suit in Mainland Tanzania?', 'What facts determine which court hears a contract claim in Mainland Tanzania?', 'When is notice required before suing the Government in Mainland Tanzania?'],
@@ -31,10 +30,11 @@ const copy = {
     jurisdiction: 'Tanzania Bara', heading: 'Uliza swali la kisheria',
     intro: 'Tafuta kesi na sheria. Pata jibu lenye viungo vya vyanzo vya sheria.',
     'question-label': 'Swali lako', 'mode-label': 'Aina ya jibu', send: 'Uliza Wycliffe AI',
-    'code-label': 'Msimbo wa majaribio', clear: 'Futa mazungumzo',
-    privacy: 'Tumia maelezo ya jumla au ficha utambulisho. Swali lako linatumwa kwa OpenAI ili kutafuta jibu. Usiweke majina, mawasiliano au taarifa za siri za kesi.',
+    clear: 'Futa mazungumzo',
+    privacy: 'Tumia maelezo ya jumla au ficha utambulisho. Huduma ya AI ikipatikana, Cloudflare itachakata swali lako. Usiweke majina, mawasiliano au taarifa za siri za kesi.',
     disclaimer: 'Kwa utafiti wa kisheria. Hakiki vyanzo kabla ya kuchukua hatua au kuwasilisha nyaraka mahakamani.',
     placeholder: 'Eleza suala la kisheria kwa ujumla.', working: 'Inatafuta vyanzo vya sheria…',
+    catalog: 'Utafutaji wa vyanzo bila malipo. Majibu yanahusu mada zilizohakikiwa, pamoja na viungo vya utafiti wa maswali mengine.', directory: 'Mahali pa kuhakiki',
     options: ['Chagua kiotomatiki','Jibu fupi','Uchambuzi kamili'], sources: 'Vyanzo vilivyotajwa',
     examples: ['Kuwasilisha utetezi','Kuchagua mahakama sahihi','Notisi kabla ya kuishtaki Serikali'],
     prompts: ['Muda wa kuwasilisha hati ya utetezi katika shauri la kawaida la madai Tanzania Bara ni upi?', 'Ni mambo gani yanaamua mahakama yenye mamlaka ya kusikiliza madai ya mkataba Tanzania Bara?', 'Notisi inahitajika lini kabla ya kuishtaki Serikali Tanzania Bara?'],
@@ -45,7 +45,7 @@ const copy = {
 };
 
 const examples = [...document.querySelectorAll('[data-example]')];
-const translated = ['jurisdiction','heading','intro','question-label','mode-label','code-label','clear','privacy','disclaimer'];
+const translated = ['jurisdiction','heading','intro','question-label','mode-label','clear','privacy','disclaimer'];
 function render() {
   const t = copy[language];
   document.documentElement.lang = language;
@@ -56,9 +56,9 @@ function render() {
   examples.forEach((b,i) => b.textContent = t.examples[i]);
   question.placeholder = t.placeholder;
   send.textContent = pending ? t.working : t.send;
-  send.disabled = pending || readiness !== 'ready';
-  get('availability').hidden = readiness === 'ready';
-  get('availability').textContent = t[readiness] || '';
+  send.disabled = pending;
+  get('availability').hidden = assisted;
+  get('availability').textContent = assisted ? '' : t.catalog;
 }
 
 function element(tag, text) {
@@ -67,7 +67,7 @@ function element(tag, text) {
   return el;
 }
 
-function message(role, text, sources = []) {
+function message(role, text, sources = [], kind = '') {
   const card = element('article');
   card.className = role === 'user' ? 'message question' : 'message';
   const t = copy[language];
@@ -88,7 +88,7 @@ function message(role, text, sources = []) {
       item.append(link);
       list.append(item);
     });
-    box.append(element('strong',t.sources),list);
+    box.append(element('strong',kind === 'directory' ? t.directory : t.sources),list);
     card.append(box);
   }
   conversation.append(card);
@@ -96,17 +96,17 @@ function message(role, text, sources = []) {
 }
 
 async function check() {
-  if (!configured) { readiness = 'setup'; render(); return; }
+  if (!configured) return;
   try {
     const response = await fetch(api + '/api/status', {signal: AbortSignal.timeout(8000)});
     if (!response.ok) throw new Error();
     const config = await response.json();
-    readiness = config.ready ? 'ready' : 'setup';
+    assisted = config.ready === true;
     if (/^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(config.whatsapp || '')) {
       get('whatsapp').href = config.whatsapp;
       get('whatsapp').hidden = false;
     }
-  } catch { readiness = 'unavailable'; }
+  } catch { assisted = false; }
   render();
 }
 
@@ -114,35 +114,36 @@ get('language').onclick = () => { language = language === 'en' ? 'sw' : 'en'; ge
 examples.forEach((b,i) => b.onclick = () => { question.value = copy[language].prompts[i]; question.focus(); });
 get('clear').onclick = () => {
   if (pending) return;
-  messages.length = 0;
   conversation.replaceChildren();
   get('clear').hidden = true;
   get('feedback').textContent = '';
   question.value = '';
-  get('code').value = '';
   question.focus();
 };
 
 form.addEventListener('submit', async event => {
   event.preventDefault();
-  if (pending || readiness !== 'ready') return;
+  if (pending) return;
   const text = question.value.trim();
   if (!text) { question.focus(); return; }
   pending = true;
   get('feedback').textContent = '';
   render();
   try {
-    const response = await fetch(api + '/api/ask', {
-      method: 'POST', headers: {'Content-Type':'application/json'},
-      signal: AbortSignal.timeout(65000),
-      body: JSON.stringify({ question: text, language, mode: get('mode').value,
-        code: get('code').value, previousQuestions: messages.slice(-2) })
-    });
-    const result = await response.json();
-    if (!response.ok) throw new Error(result.error);
+    const mode = get('mode').value;
+    const local = wliFreeAnswer(text,language,mode);
+    let result = local;
+    if (assisted && local.kind === 'verified') {
+      try {
+        const response = await fetch(api + '/api/ask', {
+          method:'POST', headers:{'Content-Type':'application/json'}, signal:AbortSignal.timeout(18000),
+          body:JSON.stringify({question:text, language, mode})
+        });
+        if (response.ok) result = await response.json();
+      } catch { /* The checked notes remain available when the AI quota is exhausted. */ }
+    }
     message('user',text);
-    const answer = message('assistant',result.answer,result.sources);
-    messages.push(text);
+    const answer = message('assistant',result.answer,result.sources,result.kind);
     question.value = '';
     get('clear').hidden = false;
     answer.tabIndex = -1;

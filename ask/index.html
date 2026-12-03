@@ -8,6 +8,7 @@
   <title>Ask Wycliffe AI | Mainland Tanzania legal research</title>
   <link rel="stylesheet" href="chat.css">
   <script src="config.js" defer></script>
+  <script src="references.js" defer></script>
   <script src="chat.js" defer></script>
 </head>
 <body>
@@ -37,14 +38,12 @@
     <form id="ask">
       <label for="question" id="question-label">Your question</label>
       <textarea id="question" rows="3" maxlength="1600" required placeholder="Describe the legal issue in general terms." aria-describedby="privacy"></textarea>
-      <p class="privacy" id="privacy">Use general or anonymised facts. Your question goes to OpenAI to research the answer. Leave out names, contact details and confidential case information.</p>
+      <p class="privacy" id="privacy">Use general or anonymised facts. If AI assistance is available, Cloudflare processes your question. Leave out names, contact details and confidential case information.</p>
       <div class="controls">
         <label for="mode" id="mode-label">Answer style</label>
         <select id="mode"><option value="auto">Automatic</option><option value="quick">Quick answer</option><option value="analysis">Full analysis</option></select>
         <button class="primary" id="send" type="submit">Ask Wycliffe AI</button>
       </div>
-      <label class="code-label" for="code" id="code-label">Pilot access code</label>
-      <input id="code" type="password" required autocomplete="off" spellcheck="false" maxlength="128">
       <p id="feedback" role="status" aria-live="polite"></p>
       <button id="clear" type="button" hidden>Clear conversation</button>
     </form>

@@ -33,4 +33,4 @@ MIT. This is an early-stage software prototype, not a claim of established adopt
 
 ## Wycliffe AI pilot
 
-The workspace includes a bilingual legal research chat for Mainland Tanzania. See the [Wycliffe AI launch guide](docs/wycliffe-ai-launch.md) for the research server, private access codes and WhatsApp entry point.
+The workspace includes a bilingual source lookup and optional free AI assistance for Mainland Tanzania. See the [Wycliffe AI launch guide](docs/wycliffe-ai-launch.md) for the free research server and WhatsApp entry point.
