@@ -131,7 +131,7 @@ form.addEventListener('submit', async event => {
   render();
   try {
     const mode = get('mode').value;
-    const local = wliFreeAnswer(text,language,mode);
+    const local = window.WYCLIFFE_UPDATE_REPLY?.(text,language) || wliFreeAnswer(text,language,mode);
     let result = local;
     if (assisted && local.kind === 'verified') {
       try {

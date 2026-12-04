@@ -104,6 +104,27 @@
     render();
   }
 
+  window.WYCLIFFE_UPDATE_REPLY = (question, language) => {
+    const topic = question.toLowerCase();
+    if (!/\b(?:new|latest|recent|current updates|mapya|mpya|mpya za|karibuni)\b/.test(topic) ||
+        !/\b(?:laws?|acts?|legislation|legal|judg\w+|gazettes?|government notices?|sheria|hukumu|matangazo|gazeti|magazeti)\b/.test(topic)) return null;
+    if (/\b(?:zanzibar|unguja|pemba)\b/.test(topic)) return null;
+    const type = /judg\w+|hukumu/.test(topic) ? 'judgment' :
+      /gazett\w+|gazeti|magazeti/.test(topic) ? 'gazette' :
+      /government notice|matangazo/.test(topic) ? 'notice' :
+      /\b(?:acts?|legislation|laws?|sheria)\b/.test(topic) ? 'act' : '';
+    const items = (feed?.items || []).filter(item => (!type || item.type === type) && safeUrl(item.url)).slice(0,5);
+    if (!items.length) return null;
+    const sw = language === 'sw';
+    const lead = latest
+      ? (sw ? 'Hizi ni taarifa za karibuni zilizoorodheshwa na vyanzo vilivyokaguliwa.' : 'These are recent listings from the sources checked.')
+      : (sw ? 'Hizi ni taarifa katika nakala iliyohifadhiwa. Hakiki taarifa za sasa kwenye chanzo.' : 'These listings come from the saved snapshot. Check the source for newer entries.');
+    const rows = items.map((item,i) => (i+1) + '. ' + item.title + ' (' + item.date + ')');
+    const dates = sw ? 'Kwa sheria, tarehe ya kuchapishwa inaweza kutofautiana na tarehe ya kuanza kutumika.' :
+      'For an Act, the publication date and commencement date may differ.';
+    return {answer:[lead,rows.join('\n'),dates].join('\n\n'),sources:items.map(({title,url}) => ({title,url})),kind:'updates'};
+  };
+
   refresh.addEventListener('click',load);
   filter.addEventListener('input',() => {shown = 8; render();});
   category.addEventListener('change',() => {shown = 8; render();});

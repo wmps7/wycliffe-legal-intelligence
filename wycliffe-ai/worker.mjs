@@ -51,7 +51,9 @@ async function ask(request,env,origin) {
       {role:'system',content:INSTRUCTIONS},
       {role:'user',content:JSON.stringify({question,language:sw ? 'Kiswahili' : 'English',checkedNotes:reference.answer})}
     ]});
-    const checklist = typeof response?.response === 'string' ? response.response.trim() : '';
+    const checklist = typeof response?.response === 'string' ? response.response.split('\n')
+      .map(line => line.trim().replace(/^\d+[.)]\s+/, '• '))
+      .filter(line => /\?$/.test(line) && !/\d|https?:|\[|\]/.test(line)).slice(0,4).join('\n') : '';
     if (checklist && checklist.length < 1150 && !/\d|https?:|\[|\]/.test(checklist)) {
       reference.answer += (sw ? '\n\nMaswali ya kuhakiki\n' : '\n\nQuestions to check\n') + checklist;
     }
