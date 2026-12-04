@@ -73,7 +73,7 @@ summary{padding:12px 0;color:var(--blue);font-weight:700}
 @media(max-width:530px){
   .top-inner,.section-nav,main{width:calc(100% - 28px)}
   main{padding-block-start:13px}
-  .controls{display:grid;gap:9px}
+  .controls{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
   .style-control{justify-content:space-between}
   .style-control select{max-width:62%}
   .primary{width:100%}
