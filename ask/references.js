@@ -27,6 +27,20 @@ const wliAuthorities = [
     url:'https://oagmis.oag.go.tz/portal/acts/revised/116/download#page=33',
     en:'For a Mainland Tanzania contract claim, identify the amount and remedy claimed, where the cause arose, where the defendant is based, and any special rule assigning the subject to a particular court or tribunal. Section 40 of the Magistrates’ Courts Act is a starting point for district and resident magistrates’ courts. Check territorial rules and later amendments before choosing a forum.',
     sw:'Kwa madai ya mkataba Tanzania Bara, tambua kiasi na nafuu inayoombwa, mahali madai yalipoibuka, mahali mshtakiwa alipo, na kama sheria maalumu imekabidhi shauri kwa mahakama au baraza fulani. Kifungu cha 40 cha Magistrates’ Courts Act ni mahali pa kuanzia kwa mahakama ya wilaya na mahakama ya hakimu mkazi. Hakiki mamlaka ya eneo na marekebisho ya baadaye kabla ya kuchagua mahakama.'
+  },
+  {
+    terms: [/unfair (?:termination|dismissal)|wrongful dismissal|unfairly dismissed|kufukuzwa kazi|kuachishwa kazi bila haki/i],
+    title:'Employment and Labour Relations Act [Cap. 366 R.E. 2023], sections 36, 38 and 40',
+    url:'https://oagmis.oag.go.tz/portal/acts/revised/570/download#page=32',
+    en:'For an unfair termination claim under this Sub-Part, check whether the employee has worked for the same employer for at least six months (section 36). The employer must prove a valid reason, a fair reason and a fair procedure under section 38(2), read with section 40. Obtain the termination date and reason, the contract, and the notices and hearing record. Check the referral deadline and later amendments before taking action.',
+    sw:'Kwa madai ya kuachishwa kazi isivyo haki chini ya sehemu hii, hakiki kama mfanyakazi amefanya kazi kwa mwajiri huyo kwa angalau miezi sita (kifungu cha 36). Mwajiri anapaswa kuthibitisha sababu halali, sababu ya haki na utaratibu wa haki chini ya kifungu cha 38(2), kikisomwa pamoja na kifungu cha 40. Angalia tarehe na sababu ya kuachishwa kazi, mkataba, notisi na kumbukumbu za usikilizwaji. Hakiki muda wa kuwasilisha mgogoro na marekebisho ya baadaye.'
+  },
+  {
+    terms: [/burden of proof|who must prove|who bears the burden|mzigo wa uthibitisho|wajibu wa kuthibitisha/i],
+    title:'Evidence Act [Cap. 6 R.E. 2023], section 117',
+    url:'https://oagmis.oag.go.tz/portal/acts/revised/111/download#page=53',
+    en:'Section 117 generally places the burden of proving alleged facts on the person seeking a judgment that depends on those facts. Identify which allegation matters and who asserts it. Check for any special rule, presumption, or shift in the evidential burden before applying the principle.',
+    sw:'Kifungu cha 117 kwa kawaida kinaweka wajibu wa kuthibitisha madai ya ukweli kwa mtu anayeomba hukumu inayotegemea madai hayo. Tambua jambo linalohitaji kuthibitishwa na anayelidai. Hakiki kanuni maalumu, dhana ya kisheria au mabadiliko ya wajibu wa kutoa ushahidi kabla ya kutumia kanuni hii.'
   }
 ];
 
@@ -35,7 +49,7 @@ function wliFindAuthorities(question) {
 }
 
 function wliFreeAnswer(question, language, mode) {
-  const rows = wliFindAuthorities(question);
+  const rows = /\b(?:zanzibar|unguja|pemba)\b/i.test(question) ? [] : wliFindAuthorities(question);
   if (!rows.length) {
     return {
       answer: language === 'sw'

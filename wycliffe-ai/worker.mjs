@@ -1,4 +1,5 @@
 import '../ask/references.js';
+import {loadUpdates} from './updates.mjs';
 
 const MODEL = '@cf/meta/llama-3.1-8b-instruct-fp8-fast';
 const INSTRUCTIONS = [
@@ -69,6 +70,10 @@ export default {
         'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'GET, POST, OPTIONS',
         'Access-Control-Allow-Headers':'Content-Type','Vary':'Origin'
       }});
+    }
+    if (url.pathname === '/api/updates' && request.method === 'GET') {
+      const updates = await loadUpdates();
+      return apiResponse(updates,updates.items.length ? 200 : 503,origin);
     }
     if (url.pathname === '/api/status' && request.method === 'GET') return apiResponse({ready:Boolean(env.AI?.run)},200,origin);
     if (url.pathname === '/api/ask' && request.method === 'POST') return ask(request,env,origin);

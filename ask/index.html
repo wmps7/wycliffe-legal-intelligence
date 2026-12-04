@@ -10,6 +10,7 @@
   <script src="config.js" defer></script>
   <script src="references.js" defer></script>
   <script src="chat.js" defer></script>
+  <script src="updates.js" defer></script>
 </head>
 <body>
   <header class="top">
@@ -47,6 +48,35 @@
       <p id="feedback" role="status" aria-live="polite"></p>
       <button id="clear" type="button" hidden>Clear conversation</button>
     </form>
+    <section class="updates" aria-labelledby="updates-heading">
+      <div class="updates-header">
+        <h2 id="updates-heading">Tanzania legal updates</h2>
+        <button type="button" id="refresh-updates">Refresh</button>
+      </div>
+      <p id="updates-status" role="status">Checking sources…</p>
+      <div class="updates-tools">
+        <label for="update-type">Show</label>
+        <select id="update-type">
+          <option value="all">All updates</option><option value="act">Acts</option>
+          <option value="notice">Government Notices</option><option value="gazette">Gazettes</option>
+          <option value="judgment">Judgments</option>
+        </select>
+        <input id="filter-updates" type="search" maxlength="100" aria-label="Filter update titles" placeholder="Find a title or citation">
+      </div>
+      <ul id="update-list"></ul>
+      <button type="button" id="show-updates" hidden>Show more</button>
+      <nav aria-label="Official legal news and sources" class="update-links">
+        <a href="https://www.judiciary.go.tz/announcements" target="_blank" rel="noopener">Judiciary announcements</a>
+        <a href="https://oagmis.oag.go.tz/portal/legislation" target="_blank" rel="noopener">Subsidiary legislation</a>
+        <a href="https://oagmis.oag.go.tz/portal/acts" target="_blank" rel="noopener">Attorney General’s Acts catalogue</a>
+        <a href="https://tanzlii.org/en/gazettes/" target="_blank" rel="noopener">Gazette archive</a>
+      </nav>
+      <form action="https://tanzlii.org/en/search/" method="get" target="_blank" rel="noopener" id="authority-search">
+        <label for="authority-query">Search for any statute or judgment on TanzLII</label>
+        <input type="search" id="authority-query" name="q" maxlength="160" required placeholder="Act title, case citation or legal keywords">
+        <button id="authority-submit" type="submit">Search TanzLII</button>
+      </form>
+    </section>
     <footer id="disclaimer">For legal research. Check the original authorities before acting or filing.</footer>
   </main>
 </body>
