@@ -30,3 +30,7 @@ Use synthetic examples. Report reproducible issues and propose tested improvemen
 ## Licence
 
 MIT. This is an early-stage software prototype, not a claim of established adoption or legal accuracy.
+
+## Wycliffe AI pilot
+
+The workspace includes a bilingual source lookup and optional free AI assistance for Mainland Tanzania. See the [Wycliffe AI launch guide](docs/wycliffe-ai-launch.md) for the free research server and WhatsApp entry point.

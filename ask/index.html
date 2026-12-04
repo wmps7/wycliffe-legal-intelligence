@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="strict-origin">
+  <meta name="robots" content="noindex">
+  <title>Ask Wycliffe AI | Mainland Tanzania legal research</title>
+  <link rel="stylesheet" href="chat.css">
+  <script src="config.js" defer></script>
+  <script src="references.js" defer></script>
+  <script src="chat.js" defer></script>
+  <script src="updates.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" id="workspace" href="../" target="_top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5v22M7 10h18M7 10l-4 9h8L7 10Zm18 0-4 9h8l-4-9ZM10 27h12"/></svg>
+      <span>Wycliffe AI</span>
+    </a>
+    <div class="top-actions">
+      <a id="whatsapp" hidden target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      <button id="language" type="button" aria-label="Change language">Kiswahili</button>
+    </div>
+  </header>
+  <main>
+    <section aria-labelledby="heading">
+      <p class="jurisdiction" id="jurisdiction">Mainland Tanzania</p>
+      <h1 id="heading">Ask a legal question</h1>
+      <p class="intro" id="intro">Research cases and legislation. Get a direct answer with links to the authorities.</p>
+      <div class="examples" aria-label="Example questions">
+        <button type="button" data-example="0">Filing a defence</button>
+        <button type="button" data-example="1">Choosing the right court</button>
+        <button type="button" data-example="2">Notice before suing the Government</button>
+      </div>
+    </section>
+    <p class="availability" id="availability" role="status" hidden></p>
+    <div id="conversation" aria-label="Conversation"></div>
+    <form id="ask">
+      <label for="question" id="question-label">Your question</label>
+      <textarea id="question" rows="3" maxlength="1600" required placeholder="Describe the legal issue in general terms." aria-describedby="privacy"></textarea>
+      <p class="privacy" id="privacy">Use general or anonymised facts. If AI assistance is available, Cloudflare processes your question. Leave out names, contact details and confidential case information.</p>
+      <div class="controls">
+        <label for="mode" id="mode-label">Answer style</label>
+        <select id="mode"><option value="auto">Automatic</option><option value="quick">Quick answer</option><option value="analysis">Full analysis</option></select>
+        <button class="primary" id="send" type="submit">Ask Wycliffe AI</button>
+      </div>
+      <p id="feedback" role="status" aria-live="polite"></p>
+      <button id="clear" type="button" hidden>Clear conversation</button>
+    </form>
+    <section class="updates" aria-labelledby="updates-heading">
+      <div class="updates-header">
+        <h2 id="updates-heading">Tanzania legal updates</h2>
+        <button type="button" id="refresh-updates">Refresh</button>
+      </div>
+      <p id="updates-status" role="status">Checking sources…</p>
+      <div class="updates-tools">
+        <label for="update-type">Show</label>
+        <select id="update-type">
+          <option value="all">All updates</option><option value="act">Acts</option>
+          <option value="notice">Government Notices</option><option value="gazette">Gazettes</option>
+          <option value="judgment">Judgments</option>
+        </select>
+        <input id="filter-updates" type="search" maxlength="100" aria-label="Filter update titles" placeholder="Find a title or citation">
+      </div>
+      <ul id="update-list"></ul>
+      <button type="button" id="show-updates" hidden>Show more</button>
+      <nav aria-label="Official legal news and sources" class="update-links">
+        <a href="https://www.judiciary.go.tz/announcements" target="_blank" rel="noopener">Judiciary announcements</a>
+        <a href="https://oagmis.oag.go.tz/portal/legislation" target="_blank" rel="noopener">Subsidiary legislation</a>
+        <a href="https://oagmis.oag.go.tz/portal/acts" target="_blank" rel="noopener">Attorney General’s Acts catalogue</a>
+        <a href="https://tanzlii.org/en/gazettes/" target="_blank" rel="noopener">Gazette archive</a>
+      </nav>
+      <form action="https://tanzlii.org/en/search/" method="get" target="_blank" rel="noopener" id="authority-search">
+        <label for="authority-query">Search for any statute or judgment on TanzLII</label>
+        <input type="search" id="authority-query" name="q" maxlength="160" required placeholder="Act title, case citation or legal keywords">
+        <button id="authority-submit" type="submit">Search TanzLII</button>
+      </form>
+    </section>
+    <footer id="disclaimer">For legal research. Check the original authorities before acting or filing.</footer>
+  </main>
+</body>
+</html>

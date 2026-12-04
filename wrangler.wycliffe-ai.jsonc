@@ -1,0 +1,11 @@
+{
+  "name": "wycliffe-ai",
+  "main": "wycliffe-ai/worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "assets": {"directory": "./ask", "binding": "ASSETS", "run_worker_first": ["/api/*"]},
+  "ai": {"binding": "AI"},
+  "ratelimits": [
+    {"name": "RESEARCH_LIMIT", "namespace_id": "1021", "simple": {"limit": 5, "period": 60}}
+  ],
+  "observability": {"enabled": false}
+}
