@@ -16,13 +16,13 @@
   let unavailable = false;
 
   const text = () => document.documentElement.lang === 'sw' ? {
-    title:'Taarifa mpya za sheria Tanzania', refresh:'Sasisha', filter:'Tafuta jina au nukuu', more:'Onyesha zaidi',
+    title:'Taarifa mpya za sheria Tanzania', filterLabel:'Chuja taarifa', typeLabel:'Aina ya taarifa', sourcesTitle:'Vyanzo vya utafiti', sourceLabels:['Matangazo ya Mahakama','Sheria ndogo','Orodha ya sheria ya Mwanasheria Mkuu','Kumbukumbu za Gazeti la Serikali'], refresh:'Sasisha', filter:'Tafuta jina au nukuu', more:'Onyesha zaidi',
     loading:'Inakagua vyanzo…', none:'Hakuna taarifa inayolingana.', missing:'Taarifa hazipatikani hapa. Tumia viungo vya vyanzo vilivyo hapa chini.',
     all:'Taarifa zote', act:'Sheria', notice:'Matangazo ya Serikali', gazette:'Magazeti ya Serikali', judgment:'Hukumu',
     live:'Vyanzo vilikaguliwa', partial:'Chanzo kimoja hakipatikani kwa sasa.', snapshot:'Nakala iliyohifadhiwa', effective:'Kuanza kutumika',
     search:'Tafuta sheria au hukumu katika TanzLII', placeholder:'Jina la sheria, nukuu ya kesi au maneno muhimu', submit:'Tafuta TanzLII'
   } : {
-    title:'Tanzania legal updates', refresh:'Refresh', filter:'Find a title or citation', more:'Show more',
+    title:'Tanzania legal updates', filterLabel:'Filter updates', typeLabel:'Type of update', sourcesTitle:'Research sources', sourceLabels:['Judiciary announcements','Subsidiary legislation','Attorney General’s Acts catalogue','Gazette archive'], refresh:'Refresh', filter:'Find a title or citation', more:'Show more',
     loading:'Checking sources…', none:'No updates match your filter.', missing:'The feed is unavailable here. Open the source links below.',
     all:'All updates', act:'Acts', notice:'Government Notices', gazette:'Gazettes', judgment:'Judgments',
     live:'Sources checked', partial:'One source is temporarily unavailable.', snapshot:'Saved source listings', effective:'Commencement',
@@ -41,6 +41,10 @@
     const copy = text();
     $('updates-heading').textContent = copy.title;
     refresh.textContent = copy.refresh;
+    $('updates-filter').textContent = copy.filterLabel;
+    $('update-type-label').textContent = copy.typeLabel;
+    $('sources-heading').textContent = copy.sourcesTitle;
+    ['judiciary-source','subsidiary-source','acts-source','gazette-source'].forEach((id,i) => $(id).textContent = copy.sourceLabels[i]);
     refresh.disabled = loading;
     filter.placeholder = copy.filter;
     filter.setAttribute('aria-label',copy.filter);

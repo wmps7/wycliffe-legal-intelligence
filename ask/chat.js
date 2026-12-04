@@ -13,6 +13,7 @@ const copy = {
   en: {
     jurisdiction: 'Mainland Tanzania', heading: 'Ask a legal question',
     intro: 'Research cases and legislation. Get a direct answer with links to the authorities.',
+    'nav-ask': 'Ask', 'nav-updates': 'Updates', 'nav-sources': 'Sources', 'example-label': 'Try an example', 'privacy-label': 'What to leave out', 'conversation-label': 'Conversation', another: 'Ask another question',
     'question-label': 'Your question', 'mode-label': 'Answer style', send: 'Ask Wycliffe AI',
     clear: 'Clear conversation',
     privacy: 'Use general or anonymised facts. If AI assistance is available, Cloudflare processes your question. Leave out names, contact details and confidential case information.',
@@ -29,6 +30,7 @@ const copy = {
   sw: {
     jurisdiction: 'Tanzania Bara', heading: 'Uliza swali la kisheria',
     intro: 'Tafuta kesi na sheria. Pata jibu lenye viungo vya vyanzo vya sheria.',
+    'nav-ask': 'Uliza', 'nav-updates': 'Taarifa mpya', 'nav-sources': 'Vyanzo', 'example-label': 'Jaribu mfano', 'privacy-label': 'Taarifa za kuacha', 'conversation-label': 'Mazungumzo', another: 'Uliza swali lingine',
     'question-label': 'Swali lako', 'mode-label': 'Aina ya jibu', send: 'Uliza Wycliffe AI',
     clear: 'Futa mazungumzo',
     privacy: 'Tumia maelezo ya jumla au ficha utambulisho. Huduma ya AI ikipatikana, Cloudflare itachakata swali lako. Usiweke majina, mawasiliano au taarifa za siri za kesi.',
@@ -45,7 +47,7 @@ const copy = {
 };
 
 const examples = [...document.querySelectorAll('[data-example]')];
-const translated = ['jurisdiction','heading','intro','question-label','mode-label','clear','privacy','disclaimer'];
+const translated = ['jurisdiction','heading','intro','question-label','mode-label','clear','privacy','disclaimer','nav-ask','nav-updates','nav-sources','example-label','privacy-label','conversation-label'];
 function render() {
   const t = copy[language];
   document.documentElement.lang = language;
@@ -91,6 +93,13 @@ function message(role, text, sources = [], kind = '') {
     box.append(element('strong',kind === 'directory' ? t.directory : t.sources),list);
     card.append(box);
   }
+  if (role !== 'user') {
+    const again = element('button',t.another);
+    again.type = 'button';
+    again.className = 'ask-again';
+    again.addEventListener('click',() => question.focus());
+    card.append(again);
+  }
   conversation.append(card);
   return card;
 }
@@ -115,6 +124,7 @@ examples.forEach((b,i) => b.onclick = () => { question.value = copy[language].pr
 get('clear').onclick = () => {
   if (pending) return;
   conversation.replaceChildren();
+  get('conversation-panel').hidden = true;
   get('clear').hidden = true;
   get('feedback').textContent = '';
   question.value = '';
@@ -142,6 +152,7 @@ form.addEventListener('submit', async event => {
         if (response.ok) result = await response.json();
       } catch { /* The checked notes remain available when the AI quota is exhausted. */ }
     }
+    get('conversation-panel').hidden = false;
     message('user',text);
     const answer = message('assistant',result.answer,result.sources,result.kind);
     question.value = '';
@@ -153,6 +164,17 @@ form.addEventListener('submit', async event => {
     get('feedback').textContent = errors[error.message] || errors.upstream;
   } finally { pending = false; render(); }
 });
+
+function markSection() {
+  const links = [...get('section-nav').querySelectorAll('a')];
+  const current = links.find(link => link.hash === location.hash) || links[0];
+  for (const link of links) {
+    if (link === current) link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
+  }
+}
+window.addEventListener('hashchange',markSection);
+markSection();
 
 get('workspace').href = 'https://wmps7.github.io/wycliffe-legal-intelligence/#wycliffe-ai';
 render();
