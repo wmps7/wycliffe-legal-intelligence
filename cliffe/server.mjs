@@ -162,7 +162,7 @@ function worker(jobs, send) {
   }}};
 }
 
-const routes = {'/':'index.html', '/index.html':'index.html', '/app.mjs':'app.mjs', '/law.mjs':'law.mjs', '/style.css':'style.css'};
+const routes = {'/':'index.html', '/index.html':'index.html', '/app.mjs':'app.mjs', '/law.mjs':'law.mjs', '/calculate.mjs':'calculate.mjs', '/style.css':'style.css'};
 const assets = new Map(Object.entries(routes).map(([path, filename]) => [
   path, readFileSync(new URL('./public/' + filename, import.meta.url))
 ]));

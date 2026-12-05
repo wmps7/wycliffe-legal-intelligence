@@ -21,7 +21,7 @@ node --test test.mjs
 node server.mjs
 ```
 
-Open http://127.0.0.1:8080. Try “What should I check after losing my job?” and “Nimefukuzwa kazi, nifanye nini?” For a brief follow-up, Cliffe keeps one topic in page memory. Start a new question to clear it. Read-aloud is available when the browser reports a matching local voice. For a static site, publish the full contents of `public/`. Serve `.mjs` assets as JavaScript.
+Open http://127.0.0.1:8080. Try “What should I check after losing my job?” and “Nimefukuzwa kazi, nifanye nini?” The browser also handles everyday arithmetic such as `1+1`, `(3+4)*2` and `15% of 250`. For a brief follow-up, Cliffe keeps one topic in page memory. Start a new question to clear it. Read-aloud is available when the browser reports a matching local voice. For a static site, publish the full contents of `public/`. Serve `.mjs` assets as JavaScript.
 
 ## Activate WhatsApp
 

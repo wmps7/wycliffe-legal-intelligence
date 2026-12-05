@@ -162,3 +162,23 @@ test('Cliffe replies to common English and Kiswahili conversation', () => {
   assert.match(research('Hi, what happens if my employer fired me?').sources[0].title, /Employment/);
   assert.match(research('Asante. Nina swali kuhusu ardhi ya kijiji.').sources[0].title, /Village Land/);
 });
+
+test('Everyday calculations return a direct answer without legal sources', () => {
+  const cases = [
+    ['1+1', '2'],
+    ['What is 3 plus 4 times 2?', '11'],
+    ['(3 + 4) × 2', '14'],
+    ['-5 + 2.5', '-2.5'],
+    ['9 ÷ 3', '3'],
+    ['15% of 250', '37.5'],
+    ['Hesabu 10 mara 3', '30'],
+    ['10% ya 200', '20'],
+    ['1 / 0', 'Division by zero is undefined.']
+  ];
+  for (const [message, answer] of cases) {
+    assert.deepEqual(research(message), {kind:'calculation', answer, sources:[]});
+  }
+  assert.equal(research('1 + 2 +').kind, 'uncovered');
+  assert.equal(research('1 + 1; alert(1)').kind, 'uncovered');
+  assert.match(research('Cap 345').sources[0].title, /Law of Contract Act/);
+});

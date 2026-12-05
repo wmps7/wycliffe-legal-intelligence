@@ -1,3 +1,5 @@
+import {calculate} from './calculate.mjs';
+
 const oag = 'https://oagmis.oag.go.tz/portal/';
 const document = (title, location) => ({ title, url: oag + location });
 const revised = (title, id) => document(title, 'revised-acts/revised/' + id);
@@ -139,7 +141,7 @@ const index = topics.map((topic) => ({
   }))
 }));
 export function language(text) {
-  return /\b(jambo|salama|unaendeleaje|ukoje|vizuri|poa|asante|ahsante|shukrani|kwaheri|tutaonana|usiku|nisaidie|unaitwa|naomba|nime\w+|amefukuzwa|kisheria|kiswahili|hujambo|habari|shikamoo|mambo|sheria|nina\w+|je|nifanye|vipi|nini|muda|siku|kufukuzwa|sijalipwa|likizo|jinai|dhamana|nimekamatwa|mirathi|wasia|kodi|uraia|talaka|ardhi|kijiji|taarifa|ajira|kazi|mkataba|mikataba|kampuni|madai|ndoa|msaada|mahakama|hukumu|rufaa)\b/u.test(normalize(text)) ? 'sw' : 'en';
+  return /\b(jambo|salama|unaendeleaje|ukoje|hesabu|kokotoa|jumlisha|gawanya|vizuri|poa|asante|ahsante|shukrani|kwaheri|tutaonana|usiku|nisaidie|unaitwa|naomba|nime\w+|amefukuzwa|kisheria|kiswahili|hujambo|habari|shikamoo|mambo|sheria|nina\w+|je|nifanye|vipi|nini|muda|siku|kufukuzwa|sijalipwa|likizo|jinai|dhamana|nimekamatwa|mirathi|wasia|kodi|uraia|talaka|ardhi|kijiji|taarifa|ajira|kazi|mkataba|mikataba|kampuni|madai|ndoa|msaada|mahakama|hukumu|rufaa)\b/u.test(normalize(text)) ? 'sw' : 'en';
 }
 const followUpPrefix = /^(?:and what about|what about|how about|and|na kuhusu|vipi kuhusu|kuhusu|je kuhusu) /u;
 const deadlineQuestion = /^(?:(?:how much time|how much time do i have|how long do i have|how many days|what is the deadline|what is the time limit|deadline|time limit|limitation period)(?: to (?:file|appeal|claim|refer))?|muda gani|muda gani wa kufungua|muda gani wa kufungua shauri|siku ngapi|muda wa rufaa|kikomo cha muda)$/u;
@@ -179,6 +181,8 @@ const smallTalk = [
 ];
 
 export function research(question, lang = language(question), selected = null, priorKey = '') {
+  const arithmetic = selected ? null : calculate(question, lang);
+  if (arithmetic !== null) return {kind:'calculation', answer:arithmetic, sources:[]};
   const normalized = normalize(question);
   const greeting = selected ? null : smallTalk.find(({pattern}) => pattern.test(normalized));
   if (greeting) return {kind:'conversation', answer:greeting[lang], sources:[]};

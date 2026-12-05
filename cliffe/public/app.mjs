@@ -90,8 +90,8 @@ get('listen').addEventListener('click', () => {
 });
 
 function render(reply) {
-  if (reply.kind !== 'conversation') context = reply.topicKeys?.length === 1 ? reply.topicKeys[0] : '';
-  get('results-title').textContent = reply.kind === 'conversation' ? 'Cliffe' : copy[lang]['results-title'];
+  if (!['conversation','calculation'].includes(reply.kind)) context = reply.topicKeys?.length === 1 ? reply.topicKeys[0] : '';
+  get('results-title').textContent = !reply.sources.length ? 'Cliffe' : copy[lang]['results-title'];
   get('source-label').hidden = !reply.sources.length;
   get('sources').hidden = !reply.sources.length;
   displayed = reply.answer;
@@ -197,7 +197,7 @@ get('form').addEventListener('submit', (event) => {
   if (!input) return;
   if (!languageSelected) {
     const detected = language(input);
-    if (!context || detected === 'sw' || research(input, detected).kind === 'conversation') setLanguage(detected);
+    if (!context || detected === 'sw' || ['conversation','calculation'].includes(research(input, detected).kind)) setLanguage(detected);
   }
   show(input);
 });
