@@ -2,7 +2,7 @@
 
 Public web guide: https://cliffe-tanzania-law.gabledkayak256.chatgpt.site/
 
-Cliffe helps people find Mainland Tanzanian legal authorities in English and Kiswahili. The browser application runs on static hosting, searches ten reviewed topic guides and links directly to legislation and judgment catalogues. It does not save public web queries or require a login. It does not monitor new laws. A human editor must check and update the guides.
+Cliffe helps people find Mainland Tanzanian legal authorities in English and Kiswahili. The browser application runs on static hosting, searches fourteen reviewed topic guides and links directly to legislation and judgment catalogues. It does not save public web queries or require a login. It does not monitor new laws. A human editor must check and update the guides.
 
 The separate WhatsApp service is a directory. It takes topic names, returns source links and points to the public web application. It cannot give open-ended AI answers inside WhatsApp in this configuration. The published WhatsApp Business Solution Terms restrict primary AI functionality for Tanzanian numbers. Review the applicable terms and obtain any needed confirmation from Meta before connecting a public number.
 
@@ -47,4 +47,4 @@ Update `public/law.mjs` after checking the official text, applicability and late
 
 ## Verification
 
-Run both verification commands before each deployment. The local, hand-written evaluation checks 42 cases. See [the repository review](research/DESIGN_REVIEW.md) for project decisions and the baseline comparison. It exercises both languages, scope checks, official source links in answer data, optional model routing with a stub, signed Meta callbacks, duplicate suppression, phone-number separation and concurrent public requests. A simulated Meta send is not evidence of real message delivery. Activate a test number to verify delivery.
+Run both verification commands before each deployment. The local, hand-written evaluation checks 47 cases. See [the repository review](research/DESIGN_REVIEW.md) for project decisions and the baseline comparison. It exercises both languages, scope checks, official source links in answer data, optional model routing with a stub, signed Meta callbacks, duplicate suppression, phone-number separation and concurrent public requests. A simulated Meta send is not evidence of real message delivery. Activate a test number to verify delivery.

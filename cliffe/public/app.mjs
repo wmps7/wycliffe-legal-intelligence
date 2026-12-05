@@ -9,7 +9,7 @@ const copy = {
     label: 'Your question',
     placeholder: 'Example: What should I check after losing my job?',
     privacy: 'Leave out names, case numbers and personal details.',
-    submit: 'Find legal sources',
+    submit: 'Send',
     'model-label': 'Send this question to the configured AI service if local search finds no match.',
     'results-title': 'Research guide',
     listen: 'Read answer aloud',
@@ -27,7 +27,7 @@ const copy = {
     label: 'Swali lako',
     placeholder: 'Mfano: Ni mambo gani niangalie baada ya kufukuzwa kazi?',
     privacy: 'Acha majina, namba za mashauri na taarifa binafsi.',
-    submit: 'Tafuta vyanzo vya sheria',
+    submit: 'Tuma',
     'model-label': 'Tuma swali kwa huduma ya AI iwapo utafutaji wa ndani hautapata jibu.',
     'results-title': 'Mwongozo wa utafiti',
     listen: 'Soma jibu kwa sauti',
@@ -90,7 +90,10 @@ get('listen').addEventListener('click', () => {
 });
 
 function render(reply) {
-  context = reply.topicKeys?.length === 1 ? reply.topicKeys[0] : '';
+  if (reply.kind !== 'conversation') context = reply.topicKeys?.length === 1 ? reply.topicKeys[0] : '';
+  get('results-title').textContent = reply.kind === 'conversation' ? 'Cliffe' : copy[lang]['results-title'];
+  get('source-label').hidden = !reply.sources.length;
+  get('sources').hidden = !reply.sources.length;
   displayed = reply.answer;
   stopReading();
   get('follow-up').hidden = !context;
@@ -183,11 +186,19 @@ for (const button of document.querySelectorAll('[data-lang]')) {
     if (last) show(last.input, last.topic, last.prior);
   });
 }
+question.addEventListener('keydown', (event) => {
+  if (event.key !== 'Enter' || event.shiftKey || event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return;
+  event.preventDefault();
+  if (question.value.trim()) get('form').requestSubmit();
+});
 get('form').addEventListener('submit', (event) => {
   event.preventDefault();
   const input = question.value.trim();
   if (!input) return;
-  if (!languageSelected && (!context || language(input) === 'sw')) setLanguage(language(input));
+  if (!languageSelected) {
+    const detected = language(input);
+    if (!context || detected === 'sw' || research(input, detected).kind === 'conversation') setLanguage(detected);
+  }
   show(input);
 });
 setLanguage(lang);

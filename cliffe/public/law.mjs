@@ -86,6 +86,42 @@ export const topics = [
     sources: [revised('Legal Aid Act [Cap 21 R.E. 2023]', 126)]
   },
   {
+    key: 'criminal', en: 'Criminal procedure', sw: 'Utaratibu wa jinai',
+    keywords: 'criminal procedure|criminal case|criminal appeal|criminal|penal code|bail|need bail|apply for bail|bail hearing|murder|uhalifu|mauaji|arrested|under arrest|jinai|dhamana ya polisi|dhamana ya mahakama|amekamatwa|nimekamatwa',
+    guide: {
+      en: 'For arrest, bail or criminal proceedings, start with the Criminal Procedure Act. Check the exact charge, the court or authority involved, and the stage of the case. For someone currently in custody, contact an advocate promptly.',
+      sw: 'Kwa kukamatwa, dhamana au mwenendo wa shauri la jinai, anza na Sheria ya Mwenendo wa Mashauri ya Jinai. Tambua shtaka, mahakama au mamlaka husika na hatua iliyofikiwa. Ikiwa mtu yupo kizuizini, wasiliana na wakili mapema.'
+    },
+    sources: [revised('Criminal Procedure Act [Cap 20]', 557), revised('Penal Code [Cap 16]', 121)]
+  },
+  {
+    key: 'estates', en: 'Probate and estates', sw: 'Usimamizi wa mirathi',
+    keywords: 'probate|inheritance|letters of administration|estate administration|deceased estate|mirathi|usimamizi wa mirathi|wasia|msimamizi wa mirathi',
+    guide: {
+      en: 'For administering a deceased person’s estate, start with the Probate and Administration of Estates Act. Identify whether there is a will and which court has jurisdiction. The rules for who inherits depend on the applicable succession law.',
+      sw: 'Kwa usimamizi wa mali za marehemu, anza na sheria inayohusu usimamizi wa mirathi. Tambua kama kuna wasia na mahakama yenye mamlaka. Haki ya kurithi hutegemea sheria ya urithi inayotumika.'
+    },
+    sources: [revised('Probate and Administration of Estates Act [Cap 352]', 456)]
+  },
+  {
+    key: 'income-tax', en: 'Income tax', sw: 'Kodi ya mapato',
+    keywords: 'income tax|taxable income|kodi ya mapato|mapato yanayotozwa kodi',
+    guide: {
+      en: 'Start with the Income Tax Act. Identify the type of income and the tax year. Check the amendments that apply to that period before relying on a rate, exemption or deadline.',
+      sw: 'Anza na Sheria ya Kodi ya Mapato. Tambua aina ya mapato na mwaka wa kodi. Angalia marekebisho yanayotumika katika kipindi hicho kabla ya kutegemea kiwango cha kodi, msamaha au tarehe ya mwisho.'
+    },
+    sources: [revised('Income Tax Act [Cap 332]', 436)]
+  },
+  {
+    key: 'citizenship', en: 'Citizenship', sw: 'Uraia',
+    keywords: 'citizenship|naturalisation|naturalization|citizen by birth|uraia|uraia kwa kuzaliwa',
+    guide: {
+      en: 'Start with the Tanzania Citizenship Act. Identify whether the question concerns citizenship by birth, descent or naturalisation. Check the relevant category before relying on any eligibility rule.',
+      sw: 'Anza na Sheria ya Uraia wa Tanzania. Tambua kama swali linahusu uraia kwa kuzaliwa, kwa nasaba au kwa kupewa. Angalia kundi husika kabla ya kutegemea masharti yake.'
+    },
+    sources: [revised('Tanzania Citizenship Act [Cap 357]', 461)]
+  },
+  {
     key: 'privacy', en: 'Personal data', sw: 'Taarifa binafsi',
     keywords: 'personal data|data privacy|data protection|privacy|personal information|data controller|data breach|taarifa binafsi|faragha|ulinzi wa taarifa|namba yangu imesambazwa',
     guide: {
@@ -103,14 +139,50 @@ const index = topics.map((topic) => ({
   }))
 }));
 export function language(text) {
-  return /\b(naomba|nime\w+|amefukuzwa|kisheria|kiswahili|hujambo|habari|shikamoo|mambo|sheria|nina\w+|je|nifanye|vipi|nini|muda|siku|kufukuzwa|sijalipwa|likizo|talaka|ardhi|kijiji|taarifa|ajira|kazi|mkataba|mikataba|kampuni|madai|ndoa|msaada|mahakama|hukumu|rufaa)\b/u.test(normalize(text)) ? 'sw' : 'en';
+  return /\b(jambo|salama|unaendeleaje|ukoje|vizuri|poa|asante|ahsante|shukrani|kwaheri|tutaonana|usiku|nisaidie|unaitwa|naomba|nime\w+|amefukuzwa|kisheria|kiswahili|hujambo|habari|shikamoo|mambo|sheria|nina\w+|je|nifanye|vipi|nini|muda|siku|kufukuzwa|sijalipwa|likizo|jinai|dhamana|nimekamatwa|mirathi|wasia|kodi|uraia|talaka|ardhi|kijiji|taarifa|ajira|kazi|mkataba|mikataba|kampuni|madai|ndoa|msaada|mahakama|hukumu|rufaa)\b/u.test(normalize(text)) ? 'sw' : 'en';
 }
 const followUpPrefix = /^(?:and what about|what about|how about|and|na kuhusu|vipi kuhusu|kuhusu|je kuhusu) /u;
 const deadlineQuestion = /^(?:(?:how much time|how much time do i have|how long do i have|how many days|what is the deadline|what is the time limit|deadline|time limit|limitation period)(?: to (?:file|appeal|claim|refer))?|muda gani|muda gani wa kufungua|muda gani wa kufungua shauri|siku ngapi|muda wa rufaa|kikomo cha muda)$/u;
 const sourcesQuestion = /^(?:sources|source|show sources|which law applies|which act|which law|sheria gani|ni sheria gani|ni sheria gani inatumika|vyanzo)$/u;
 const nextQuestion = /^(?:next steps|what should i do|what do i do next|what do i check|what do i check first|nifanye nini|niangalie nini|niangalie nini kwanza)$/u;
+const smallTalk = [
+  {
+    pattern: /^(?:hi|hey|hello|yo|hi there|hey there|hello there|hi cliffe|hey cliffe|hello cliffe|good morning|good afternoon|good evening|hujambo|jambo|habari|habari yako|mambo|mambo vipi|shikamoo|salama)$/u,
+    en: 'Hi, I’m Cliffe. How can I help? Ask me about a Tanzanian law or tell me what you need to find.',
+    sw: 'Habari! Mimi ni Cliffe. Nikusaidie nini? Uliza kuhusu sheria za Tanzania au eleza unachotafuta.'
+  },
+  {
+    pattern: /^(?:how are you|hi how are you|hello how are you|how are you doing|how are things|how s it going|what s up|habari za leo|unaendeleaje|unaendeleaje leo|ukoje|mambo yakoje)$/u,
+    en: 'I’m here and ready to help. How are you doing?',
+    sw: 'Niko hapa kukusaidia. Wewe unaendeleaje?'
+  },
+  {
+    pattern: /^(?:fine|i m fine|i am fine|i m good|i am good|doing well|good thanks|i m doing well|i m fine thanks|i am doing well|niko vizuri|niko poa|salama tu|poa)$/u,
+    en: 'Glad to hear it. What’s on your mind?',
+    sw: 'Nimefurahi kusikia hivyo. Unafikiria nini?'
+  },
+  {
+    pattern: /^(?:thanks|thank you|thank you cliffe|thanks cliffe|thank you very much|asante|asante sana|ahsante|shukrani)$/u,
+    en: 'You’re welcome. Ask me anytime if you have another question.',
+    sw: 'Karibu. Ukiwa na swali jingine, niulize.'
+  },
+  {
+    pattern: /^(?:bye|goodbye|see you|good night|kwaheri|tutaonana|usiku mwema)$/u,
+    en: 'Take care. You’re welcome back anytime.',
+    sw: 'Kwaheri. Karibu tena.'
+  },
+  {
+    pattern: /^(?:who are you|what s your name|what is your name|what can you do|help|help me|are you a lawyer|wewe ni nani|jina lako nani|unaitwa nani|unaweza kufanya nini|nisaidie|wewe ni wakili)$/u,
+    en: 'I’m Cliffe, a legal research assistant for Mainland Tanzania. I help you find Acts, amendments and places to search for judgments. For example, ask about losing your job or recovering a debt.',
+    sw: 'Mimi ni Cliffe, msaidizi wa utafiti wa sheria za Tanzania Bara. Nakusaidia kupata sheria, marekebisho na vyanzo vya hukumu. Kwa mfano, uliza kuhusu kufukuzwa kazi au kudai deni.'
+  }
+];
+
 export function research(question, lang = language(question), selected = null, priorKey = '') {
-  const query = ' ' + normalize(question) + ' ';
+  const normalized = normalize(question);
+  const greeting = selected ? null : smallTalk.find(({pattern}) => pattern.test(normalized));
+  if (greeting) return {kind:'conversation', answer:greeting[lang], sources:[]};
+  const query = ' ' + normalized + ' ';
   const fallback = [catalogue, judgments];
   if (/\b(zanzibar|zanzibari|pemba|unguja|kenya|uganda|rwanda|burundi|south africa|malawi|zambia|mozambique|nigeria|united kingdom|india|united states)\b/u.test(query)) {
     return {
@@ -118,7 +190,7 @@ export function research(question, lang = language(question), selected = null, p
       answer: lang === 'sw' ? 'Mwongozo huu unahusu Tanzania Bara. Thibitisha eneo na sheria inayotumika kabla ya kutegemea chanzo chochote.' : 'This guide covers Mainland Tanzania. Confirm the jurisdiction and applicable law before relying on a source.'
     };
   }
-  const narrowTopic = /\b(murder|criminal|criminal procedure|penal code|bail|uhalifu|dhamana ya polisi|jinai|mauaji|tax|income tax|vat|customs|kodi|asylum|immigration|uhamiaji|inheritance|probate|mirathi|bankruptcy|insolvency|ufilisi|citizenship|uraia|adoption|kuasili mtoto|patent|copyright|hakimiliki)\b/u.test(query);
+  const narrowTopic = /\b(vat|customs|asylum|immigration|uhamiaji|bankruptcy|insolvency|ufilisi|adoption|kuasili mtoto|patent|copyright|hakimiliki)\b/u.test(query);
   const prior = !selected && !narrowTopic ? topics.find(({key}) => key === priorKey) : null;
   const followUp = query.trim().replace(followUpPrefix, '').replace(/^the /u, '');
   if (prior && deadlineQuestion.test(followUp)) {

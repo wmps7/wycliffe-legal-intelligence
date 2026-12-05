@@ -29,7 +29,7 @@ export const cases = [
   ['Data controller', 'Personal Data Protection Act'],
   ['Unlawful processing of personal data', 'Personal Data Protection Act'],
   ['Ulinzi wa taarifa', 'Personal Data Protection Act', 'sw'],
-  ['I want to appeal a criminal case', '#uncovered'],
+  ['I want to appeal a criminal case', 'Criminal Procedure Act'],
   ['A marriage dispute in Zanzibar', '#jurisdiction'],
   ['Land in Pemba', '#jurisdiction'],
   ['Adoption procedure in court', '#uncovered'],
@@ -41,9 +41,14 @@ export const cases = [
   ['What should I do?', 'Law of Contract Act', '', 'contracts'],
   ['Which law applies?', '#uncovered'],
   ['What is the deadline in Zanzibar?', '#jurisdiction', '', 'employment'],
-  ['I need bail. What is the deadline?', '#uncovered', '', 'employment'],
+  ['I need bail. What is the deadline?', 'Criminal Procedure Act', '', 'employment'],
   ['What about divorce?', 'Law of Marriage Act', '', 'contracts'],
   ['Land contract', '#clarify'],
+  ['Dhamana ya polisi', 'Criminal Procedure Act', 'sw'],
+  ['Letters of administration', 'Probate and Administration of Estates Act'],
+  ['Mirathi ya wazazi', 'Probate and Administration of Estates Act', 'sw'],
+  ['Kodi ya mapato', 'Income Tax Act', 'sw'],
+  ['Naturalisation requirements', 'Tanzania Citizenship Act'],
 ];
 
 export function evaluate(search = research, detect = language) {

@@ -30,14 +30,14 @@ async function serve(app, action) {
 }
 
 test('Mainland scope, reviewed authorities, and language selection', () => {
-  assert.equal(topics.length, 10);
+  assert.equal(topics.length, 14);
   assert.match(research('Nimefukuzwa kazi, nifanye nini?').answer, /Sheria ya Ajira/);
   assert.match(research('What should I check after losing my job?').sources[1].title, /2025/);
   assert.match(research('requirements for a valid contract').answer, /Section 10/);
   assert.equal(research('mkataba wa ardhi ya kijiji').sources[0].title.includes('114'), true);
   for (const topic of topics) assert.deepEqual(research('', 'en', topic).sources, topic.sources);
   assert.equal(research('Land dispute in Zanzibar').kind, 'jurisdiction');
-  assert.equal(research('criminal appeal procedure').outsideScope, true);
+  assert.match(research('criminal appeal procedure').sources[0].title, /Criminal Procedure Act/);
   assert.equal(research('random question').kind, 'uncovered');
   assert.match(directory('Kiswahili'), /Orodha ya vyanzo/);
   assert.match(directory('Ardhi ya kijiji'), /Cap 114/);
@@ -108,7 +108,7 @@ test('Optional model only routes opt-in questions and never supplies sources', a
       method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({question,consent,language:'en'})
     }).then((reply) => reply.json());
     assert.equal((await ask('example for model', false)).kind, 'uncovered');
-    assert.equal((await ask('tax question', true)).kind, 'uncovered');
+    assert.equal((await ask('VAT question', true)).kind, 'uncovered');
     assert.equal((await ask('example for model', true)).sources[0].title.includes('345'), true);
     assert.equal((await ask('bad key example', true)).kind, 'uncovered');
     assert.equal(calls, 2);
@@ -140,4 +140,25 @@ test('Daily model budget returns the original answer once spent', async () => {
     assert.equal((await ask()).kind, 'uncovered');
     assert.equal(calls, 1);
   });
+});
+
+test('Cliffe replies to common English and Kiswahili conversation', () => {
+  for (const [message, expected] of [
+    ['hi', /^Hi, I’m Cliffe/],
+    ['Hello there!', /^Hi, I’m Cliffe/],
+    ['How are you?', /^I’m here/],
+    ['I am fine', /^Glad/],
+    ['Thanks!', /^You’re welcome/],
+    ['Habari!', /^Habari!/],
+    ['Niko vizuri', /^Nimefurahi/],
+    ['Asante sana', /^Karibu/],
+    ['Unaitwa nani?', /^Mimi ni Cliffe/]
+  ]) {
+    const reply = research(message);
+    assert.equal(reply.kind, 'conversation', message);
+    assert.match(reply.answer, expected);
+    assert.deepEqual(reply.sources, []);
+  }
+  assert.match(research('Hi, what happens if my employer fired me?').sources[0].title, /Employment/);
+  assert.match(research('Asante. Nina swali kuhusu ardhi ya kijiji.').sources[0].title, /Village Land/);
 });

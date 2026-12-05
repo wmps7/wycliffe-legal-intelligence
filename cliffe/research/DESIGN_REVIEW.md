@@ -16,3 +16,9 @@ Cliffe does not vendor code, cloned voices or model weights from these repositor
 ## Release evidence
 
 The initial release passed 31 of 42 questions in the current hand-written evaluation. This release passes 42. These cases measure topic routing and scope, alongside first-source selection. They are a regression set. They do not measure legal completeness or accuracy on arbitrary questions.
+
+## Tanzanian legal coverage and conversation
+
+[Laws.Africa Peachjam](https://github.com/laws-africa/peachjam) is the first choice for studying legal search, judgment metadata and how Laws.Africa publishes legal collections. Use [TanzLII](https://tanzlii.org/) and the [Office of the Attorney General](https://oagmis.oag.go.tz/public) as evidence sources. Peachjam is software. A broader service needs licensed content access and a verified mapping from each retrieved authority to its jurisdiction, version and citation. [Laws.Africa Knowledge Bases](https://platform.laws.africa/services/knowledge-bases/) is one managed retrieval option to evaluate before requesting access. [Legal RAG Bench](https://github.com/isaacus-dev/legal-rag-bench) is an evaluation reference. Prepare a Tanzanian question and citation set before measuring legal answer quality.
+
+Everyday greetings, thanks, goodbyes and questions about Cliffe use bilingual replies without a model. Submit with Enter or the Send button. Legal questions continue to use the reviewed legal guides. The public site supports these limited conversational turns. Open-ended conversation would require a separately configured model and changes beyond topic classification.
