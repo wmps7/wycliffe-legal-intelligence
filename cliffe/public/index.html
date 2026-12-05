@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find Mainland Tanzanian legal sources in English and Kiswahili.">
+  <meta name="color-scheme" content="light">
+  <title>Cliffe | Tanzanian legal research</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="header">
+    <a href="./" class="brand" aria-label="Cliffe home"><span class="seal" aria-hidden="true">C</span>Cliffe</a>
+    <div class="languages" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" data-lang="sw" aria-pressed="false">Kiswahili</button>
+    </div>
+  </header>
+  <main>
+    <p id="jurisdiction" class="jurisdiction">Mainland Tanzania</p>
+    <h1 id="title">Ask Cliffe about Tanzanian law</h1>
+    <p id="intro" class="intro">Describe your question and find the relevant Acts, amendments and judgment sources.</p>
+    <form id="form">
+      <label for="question" id="label">Your question</label>
+      <textarea name="question" id="question" maxlength="1200" rows="3" required placeholder="Example: What should I check after losing my job?"></textarea>
+      <label class="consent" id="model-option" hidden><input type="checkbox" id="model-consent"> <span id="model-label">Use the configured AI service if local search finds no match.</span></label>
+      <div class="actions">
+        <p id="privacy">Leave out names, case numbers and personal details.</p>
+        <button type="submit" id="submit">Find legal sources</button>
+      </div>
+    </form>
+    <section id="results" hidden aria-labelledby="results-title">
+      <h2 id="results-title">Research guide</h2>
+      <div id="answer" aria-live="polite"></div>
+      <div id="choices" hidden></div>
+      <button type="button" id="listen" hidden>Read answer aloud</button>
+      <h3 id="source-label">Sources</h3>
+      <ul id="sources"></ul>
+      <div id="follow-up" hidden>
+        <button type="button" id="deadline">What is the deadline?</button>
+        <button type="button" id="reset">Start a new question</button>
+      </div>
+    </section>
+    <section class="topics" aria-labelledby="topic-label">
+      <h2 id="topic-label">Browse by topic</h2>
+      <div id="topic-list"></div>
+    </section>
+    <noscript>Enable JavaScript to use Cliffe, or visit <a href="https://oagmis.oag.go.tz/public">the Online Laws Catalogue</a>.</noscript>
+  </main>
+  <footer id="footer">Legal research guide. Specific cases require an advocate’s advice.</footer>
+</body>
+</html>
